@@ -7,17 +7,11 @@ import org.springframework.stereotype.Service;
 public class CreditoService {
 
     public String aprobarCredito(Cliente cliente, double monto) {
-        if (cliente != null) {
-            if (cliente.isActivo()) {
-                if (cliente.getScore() >= 600) {
-                    if (monto > 0) {
-                        if (monto <= cliente.getLimiteCredito()) {
-                            return "APROBADO";
-                        }
-                    }
-                }
-            }
-        }
-        return "RECHAZADO";
+        if (cliente == null) return "RECHAZADO";
+        if (!cliente.isActivo()) return "RECHAZADO";
+        if (cliente.getScore() < 600) return "RECHAZADO";
+        if (monto <= 0) return "RECHAZADO";
+        if (monto > cliente.getLimiteCredito()) return "RECHAZADO";
+        return "APROBADO";
     }
 }
